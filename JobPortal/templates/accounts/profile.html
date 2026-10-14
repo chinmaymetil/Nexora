@@ -1,0 +1,340 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Job Portal</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #080d19;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .profile-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background: #111827;
+            border: 1px solid #263449;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #172554, #111827);
+            padding: 35px;
+            border-bottom: 1px solid #263449;
+        }
+
+        .profile-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 18px;
+        }
+
+        .profile-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-header p {
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        .role-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(96, 165, 250, 0.15);
+            color: #93c5fd;
+            font-size: 13px;
+            text-transform: capitalize;
+        }
+
+        .profile-body {
+            padding: 35px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #f8fafc;
+        }
+
+        .form-label {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        .form-control {
+            background: #0b1220;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #f1f5f9;
+            padding: 12px 14px;
+        }
+
+        .form-control:focus {
+            background: #0b1220;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-control::placeholder {
+            color: #64748b;
+        }
+
+        input[type="file"] {
+            font-size: 13px;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-right: 12px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 7px;
+        }
+
+        .btn-save {
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #1d4ed8;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 22px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: #334155;
+            color: white;
+        }
+
+        .alert {
+            border-radius: 10px;
+        }
+
+        .errorlist {
+            color: #fca5a5;
+            font-size: 13px;
+            padding-left: 20px;
+            margin-top: 7px;
+        }
+
+        .resume-link {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        .resume-link:hover {
+            color: #bfdbfe;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 576px) {
+            .profile-container {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .profile-header,
+            .profile-body {
+                padding: 22px;
+            }
+
+            .profile-header h2 {
+                font-size: 23px;
+            }
+
+            .action-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    {% include 'nav.html' %}
+
+    <div class="container profile-container">
+
+        <div class="profile-card">
+
+            <!-- Profile Header -->
+            <div class="profile-header">
+
+                <div class="profile-icon">
+                    {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                </div>
+
+                <h2>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </h2>
+
+                <p>{{ request.user.email }}</p>
+
+                <span class="role-badge">
+                    {{ request.user.role }}
+                </span>
+
+            </div>
+
+            <!-- Profile Form -->
+            <div class="profile-body">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                             role="alert">
+                            {{ message }}
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <h4 class="section-title">Update Your Information</h4>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-4">
+
+                            <label class="form-label" for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="help-text">
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <div class="text-danger small mt-2">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+                    {% endfor %}
+
+                    {% if request.user.role == 'candidate' and profile_obj.resume %}
+                        <div class="mb-4">
+                            <label class="form-label">Current Resume</label>
+                            <div>
+                                <a class="resume-link"
+                                   href="{{ profile_obj.resume.url }}"
+                                   target="_blank"
+                                   rel="noopener">
+                                    View / Download Resume
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="action-buttons d-flex gap-3 mt-4">
+
+                        <button type="submit" class="btn btn-save">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'dashboard' %}" class="btn btn-back">
+                            Back to Dashboard
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

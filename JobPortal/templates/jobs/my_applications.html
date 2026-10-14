@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | JobConnect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+{% include 'nav.html' %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-2">My Applications</h2>
+    <p class="text-muted mb-4">
+        Track the jobs you have applied for.
+    </p>
+
+    {% if applications %}
+
+        <div class="row g-4">
+
+            {% for application in applications %}
+
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-body p-4">
+
+                            <h4 class="fw-bold">
+                                {{ application.job.title }}
+                            </h4>
+
+                            <p class="text-muted mb-3">
+                                {{ application.job.company_name }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ application.job.location }}
+                            </p>
+
+                            <p>
+                                <strong>Applied On:</strong>
+                                {{ application.applied_at|date:"d M Y" }}
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Status:</strong>
+
+                                {% if application.status == 'Selected' %}
+                                    <span class="badge bg-success">
+                                        {{ application.status }}
+                                    </span>
+                                {% elif application.status == 'Rejected' %}
+                                    <span class="badge bg-danger">
+                                        {{ application.status }}
+                                    </span>
+                                {% elif application.status == 'Shortlisted' %}
+                                    <span class="badge bg-info text-dark">
+                                        {{ application.status }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">
+                                        {{ application.status }}
+                                    </span>
+                                {% endif %}
+                            </p>
+
+                            <a href="{% url 'job_detail' application.job.id %}"
+                               class="btn btn-outline-primary">
+                                View Job
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body text-center py-5">
+                <h4>No Applications Yet</h4>
+
+                <p class="text-muted">
+                    You haven't applied for any jobs yet.
+                </p>
+
+                <a href="{% url 'job_list' %}" class="btn btn-primary">
+                    Explore Jobs
+                </a>
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
