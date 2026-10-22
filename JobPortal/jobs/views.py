@@ -65,7 +65,7 @@ def job_list(request):
         'location': location,
     })
 
-
+@login_required
 def job_detail(request, job_id):
     job = get_object_or_404(
         Job,
