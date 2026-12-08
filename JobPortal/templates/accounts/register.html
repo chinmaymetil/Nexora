@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Register | Nexora </title>
+    <title>Register | Nexora</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -105,7 +106,7 @@
         <div class="card register-card shadow-lg mx-auto">
 
             <div class="register-header">
-                <h2>Join JobConnect</h2>
+                <h2>Join Nexora</h2>
                 <p>Create your account and take the next step in your career.</p>
             </div>
 
@@ -115,156 +116,201 @@
                     Fields marked as required must be completed.
                 </p>
 
-                <!-- Success and error messages -->
+                <!-- Success and Error Messages -->
+
                 {% if messages %}
-                {% for message in messages %}
-                <div class="alert
-                        {% if message.tags == 'error' %}
-                            alert-danger
-                        {% elif message.tags == 'success' %}
-                            alert-success
-                        {% else %}
-                            alert-info
-                        {% endif %}
-                        alert-dismissible fade show" role="alert">
+                    {% for message in messages %}
 
-                    {{ message }}
+                        <div class="alert
+                            {% if message.tags == 'error' %}
+                                alert-danger
+                            {% elif message.tags == 'success' %}
+                                alert-success
+                            {% else %}
+                                alert-info
+                            {% endif %}
+                            alert-dismissible fade show" role="alert">
 
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-                {% endfor %}
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Close">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
                 {% endif %}
 
-                <form method="POST" enctype="multipart/form-data" id="registerForm">
+                <form method="POST"
+                      enctype="multipart/form-data"
+                      id="registerForm">
 
                     {% csrf_token %}
 
                     {% if form.non_field_errors %}
-                    <div class="alert alert-danger" role="alert">
-                        {% for error in form.non_field_errors %}
-                        <div>{{ error }}</div>
-                        {% endfor %}
-                    </div>
+                        <div class="alert alert-danger" role="alert">
+
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+
+                        </div>
                     {% endif %}
 
+
                     <!-- Basic Information -->
+
                     <h5 class="section-title">Account Information</h5>
 
                     {% for field in form %}
-                    {% if field.name == 'username' or field.name == 'first_name' or field.name == 'last_name' or
-                    field.name == 'email' or field.name == 'password1' or field.name == 'password2' or field.name ==
-                    'role' %}
 
-                    <div class="mb-3">
+                        {% if field.name == 'username' or field.name == 'first_name' or field.name == 'last_name' or field.name == 'email' or field.name == 'password1' or field.name == 'password2' or field.name == 'role' %}
 
-                        <label for="{{ field.id_for_label }}" class="form-label">
-                            {{ field.label }}
-                            {% if field.field.required %}
-                            <span class="text-danger">*</span>
-                            {% endif %}
-                        </label>
+                            <div class="mb-3">
 
-                        {{ field }}
+                                <label for="{{ field.id_for_label }}" class="form-label">
 
-                        {% if field.help_text %}
-                        <div class="form-text">
-                            {{ field.help_text|safe }}
-                        </div>
+                                    {{ field.label }}
+
+                                    {% if field.field.required %}
+                                        <span class="text-danger">*</span>
+                                    {% endif %}
+
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <div class="form-text">
+                                        {{ field.help_text|safe }}
+                                    </div>
+                                {% endif %}
+
+                                {% for error in field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
                         {% endif %}
 
-                        {% for error in field.errors %}
-                        <div class="text-danger small mt-1">
-                            {{ error }}
-                        </div>
-                        {% endfor %}
-
-                    </div>
-
-                    {% endif %}
                     {% endfor %}
+
 
                     <hr class="my-4">
 
+
                     <!-- Candidate Information -->
+
                     <div id="candidate-fields">
 
                         <h5 class="section-title">Candidate Details</h5>
 
                         {% for field in form %}
-                        {% if field.name == 'phone' or field.name == 'education' or field.name == 'skills' or field.name
-                        == 'resume' %}
 
-                        <div class="mb-3">
+                            {% if field.name == 'phone' or field.name == 'education' or field.name == 'skills' or field.name == 'resume' %}
 
-                            <label for="{{ field.id_for_label }}" class="form-label">
-                                {{ field.label }}
-                                {% if field.field.required %}
-                                <span class="text-danger">*</span>
-                                {% endif %}
-                            </label>
+                                <div class="mb-3">
 
-                            {{ field }}
+                                    <label for="{{ field.id_for_label }}" class="form-label">
 
-                            {% if field.name == 'resume' %}
-                            <div class="form-text">
-                                Allowed formats: PDF, DOC, DOCX.
-                            </div>
+                                        {{ field.label }}
+
+                                        {% if field.field.required %}
+                                            <span class="text-danger">*</span>
+                                        {% endif %}
+
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% if field.name == 'resume' %}
+                                        <div class="form-text">
+                                            Allowed formats: PDF, DOC, DOCX.
+                                        </div>
+                                    {% endif %}
+
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
                             {% endif %}
 
-                            {% for error in field.errors %}
-                            <div class="text-danger small mt-1">
-                                {{ error }}
-                            </div>
-                            {% endfor %}
-
-                        </div>
-
-                        {% endif %}
                         {% endfor %}
 
                     </div>
 
+
                     <!-- Recruiter Information -->
+
                     <div id="recruiter-fields">
 
                         <h5 class="section-title">Recruiter Details</h5>
 
                         {% for field in form %}
-                        {% if field.name == 'company_name' or field.name == 'designation' or field.name == 'phone' %}
 
-                        <div class="mb-3">
+                            {% if field.name == 'company_name' or field.name == 'designation' or field.name == 'phone' %}
 
-                            <label for="{{ field.id_for_label }}" class="form-label">
-                                {{ field.label }}
-                                {% if field.field.required %}
-                                <span class="text-danger">*</span>
-                                {% endif %}
-                            </label>
+                                <div class="mb-3">
 
-                            {{ field }}
+                                    <label for="{{ field.id_for_label }}" class="form-label">
 
-                            {% for error in field.errors %}
-                            <div class="text-danger small mt-1">
-                                {{ error }}
-                            </div>
-                            {% endfor %}
+                                        {{ field.label }}
 
-                        </div>
+                                        {% if field.field.required %}
+                                            <span class="text-danger">*</span>
+                                        {% endif %}
 
-                        {% endif %}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ error }}
+                                        </div>
+                                    {% endfor %}
+
+                                </div>
+
+                            {% endif %}
+
                         {% endfor %}
 
                     </div>
 
-                    <button type="submit" class="btn btn-primary create-btn w-100 mt-3" id="createAccountBtn">
+
+                    <!-- Create Account Button -->
+
+                    <button type="submit"
+                            class="btn btn-primary create-btn w-100 mt-3"
+                            id="createAccountBtn">
+
                         Create Account
+
                     </button>
 
+
                     <p class="text-center mt-4 mb-0">
+
                         Already registered?
-                        <a href="{% url 'login' %}" class="text-primary fw-semibold text-decoration-none">
+
+                        <a href="{% url 'login' %}"
+                           class="text-primary fw-semibold text-decoration-none">
+
                             Login
+
                         </a>
+
                     </p>
 
                 </form>
@@ -273,74 +319,130 @@
         </div>
     </div>
 
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+
         const registerForm = document.getElementById('registerForm');
+
         const roleField = document.getElementById('id_role');
+
         const candidateFields = document.getElementById('candidate-fields');
+
         const recruiterFields = document.getElementById('recruiter-fields');
 
+
         function updateRoleFields() {
+
+            if (!roleField || !candidateFields || !recruiterFields) {
+                return;
+            }
+
             const isCandidate = roleField.value === 'candidate';
 
             candidateFields.style.display = isCandidate ? 'block' : 'none';
+
             recruiterFields.style.display = isCandidate ? 'none' : 'block';
 
-            // Hidden role fields should not be validated or submitted.
+
             candidateFields.querySelectorAll('input, select, textarea')
                 .forEach(function (field) {
+
                     field.disabled = !isCandidate;
+
                 });
+
 
             recruiterFields.querySelectorAll('input, select, textarea')
                 .forEach(function (field) {
+
                     field.disabled = isCandidate;
+
                 });
+
         }
 
-        // Add Bootstrap styling to form fields.
+
+        // Bootstrap styling for form fields
+
         document.querySelectorAll(
             '#registerForm input, #registerForm select, #registerForm textarea'
         ).forEach(function (field) {
+
             if (field.type === 'file') {
+
                 field.classList.add('form-control');
+
             } else if (field.tagName === 'SELECT') {
+
                 field.classList.add('form-select');
+
             } else if (field.type !== 'checkbox' && field.type !== 'radio') {
+
                 field.classList.add('form-control');
+
             }
+
         });
 
-        roleField.addEventListener('change', updateRoleFields);
-        updateRoleFields();
 
-        // Basic browser-side validation.
-        registerForm.addEventListener('submit', function (event) {
+        if (roleField) {
+
+            roleField.addEventListener('change', updateRoleFields);
+
             updateRoleFields();
 
-            const resumeField = candidateFields.querySelector(
-                'input[type="file"]'
-            );
+        }
 
-            if (roleField.value === 'candidate' &&
-                resumeField &&
-                resumeField.files.length > 0) {
 
-                const file = resumeField.files[0];
-                const allowedExtensions = ['pdf', 'doc', 'docx'];
-                const extension = file.name.split('.').pop().toLowerCase();
+        // Resume file validation
 
-                if (!allowedExtensions.includes(extension)) {
-                    event.preventDefault();
-                    alert('Please upload your resume in PDF, DOC or DOCX format.');
-                    resumeField.focus();
+        if (registerForm) {
+
+            registerForm.addEventListener('submit', function (event) {
+
+                updateRoleFields();
+
+                if (!roleField || !candidateFields) {
                     return;
                 }
-            }
-        });
+
+                const resumeField = candidateFields.querySelector(
+                    'input[type="file"]'
+                );
+
+
+                if (roleField.value === 'candidate' &&
+                    resumeField &&
+                    resumeField.files.length > 0) {
+
+                    const file = resumeField.files[0];
+
+                    const allowedExtensions = ['pdf', 'doc', 'docx'];
+
+                    const extension = file.name.split('.').pop().toLowerCase();
+
+
+                    if (!allowedExtensions.includes(extension)) {
+
+                        event.preventDefault();
+
+                        alert('Please upload your resume in PDF, DOC or DOCX format.');
+
+                        resumeField.focus();
+
+                        return;
+
+                    }
+
+                }
+
+            });
+
+        }
+
     </script>
 
 </body>
-
 </html>
