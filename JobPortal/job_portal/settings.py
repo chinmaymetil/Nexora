@@ -25,7 +25,7 @@ SECRET_KEY = os.environ.get(
     "replace-this-with-a-new-local-secret-key"
 )
 
-DEBUG = os.environ.get("DJANGO_DEBUG", "True") == "True"
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = [
     "localhost",
